@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Moranguinho 🍓</title>
+    <!-- Carrega Tailwind CSS para o estilo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração de fontes e cores do Tailwind -->
+    <script>
+        // Configuração corrigida: O objeto deve estar dentro de chaves {}
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'strawberry-red': '#E53935', // Vermelho do morango
+                        'strawberry-pink': '#F8BBD0', // Rosa claro e fofo
+                        'strawberry-leaf': '#4CAF50', // Verde da folha
+                        'berry-dark': '#880E4F', // Roxo escuro para o texto
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        // Poderia usar uma fonte mais "fofa" se necessário, mas Inter é robusta.
+                    }
+                }
+            }
+        }; 
+    </script>
+    <style>
+        /* Estilos personalizados para o layout da calculadora */
+        body {
+            background-color: #FCE4EC; /* Fundo geral muito claro, quase branco-rosado */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        /* Efeito de sombreamento mais divertido nos botões */
+        .btn-shadow {
+            box-shadow: 0 4px 0 0 #C62828; /* Sombra mais escura do vermelho */
+            transition: all 0.1s ease;
+        }
+        .btn-shadow:active {
+            box-shadow: 0 2px 0 0 #C62828;
+            transform: translateY(2px);
+        }
+        
+        /* Efeito para os botões de função (rosa) */
+        .btn-func-shadow {
+            box-shadow: 0 4px 0 0 #AD1457; /* Sombra do rosa mais forte */
+        }
+        .btn-func-shadow:active {
+            box-shadow: 0 2px 0 0 #AD1457;
+            transform: translateY(2px);
+        }
+
+    </style>
+</head>
+<body class="font-sans">
+
+    <!-- Container Principal da Calculadora -->
+    <div id="calculator-app" class="w-full max-w-sm p-6 bg-white rounded-3xl shadow-2xl border-4 border-strawberry-red">
+        
+        <!-- Título Temático -->
+        <h1 class="text-center text-3xl font-bold mb-4 text-berry-dark flex items-center justify-center">
+            <span class="text-strawberry-leaf mr-2 text-4xl">🍃</span>
+            BerryCalc
+            <span class="text-strawberry-red ml-2 text-4xl">🍓</span>
+        </h1>
+
+        <!-- Visor -->
+        <input 
+            type="text" 
+            id="visor" 
+            disabled 
+            value="0"
+            class="w-full h-16 mb-6 text-right text-4xl font-mono p-4 rounded-xl bg-strawberry-pink text-berry-dark border-2 border-strawberry-red shadow-inner focus:outline-none"
+        >
+
+        <!-- Grade de Botões -->
+        <div class="grid grid-cols-4 gap-3">
+            
+            <!-- Linha 1: Funções (Verde/Folha) -->
+            <button onclick="limpar()" class="col-span-2 text-2xl h-16 rounded-xl bg-strawberry-leaf hover:bg-green-600 text-white font-bold btn-func-shadow">C</button>
+            <button onclick="deletar()" class="text-2xl h-16 rounded-xl bg-strawberry-leaf hover:bg-green-600 text-white font-bold btn-func-shadow">DEL</button>
+            <button onclick="adicionar('/')" class="text-2xl h-16 rounded-xl bg-strawberry-red hover:bg-red-600 text-white font-bold btn-shadow">/</button>
+
+            <!-- Linha 2: Números e Operadores -->
+            <button onclick="adicionar('7')" class="text-2xl h-16 rounded-xl bg-pink-300 hover:bg-pink-400 text-berry-dark font-semibold btn-shadow">7</button>
+            <button onclick="adicionar('8')" class="text-2xl h-16 rounded-xl bg-pink-300 hover:bg-pink-400 text-berry-dark font-semibold btn-shadow">8</button>
+            <button onclick="adicionar('9')" class="text-2xl h-16 rounded-xl bg-pink-300 hover:bg-pink-400 text-berry-dark font-semibold btn-shadow">9</button>
+            <button onclick="adicionar('*')" class="text-2xl h-16 rounded-xl bg-strawberry-red hover:bg-red-600 text-white font-bold btn-shadow">x</button>
+            
+            <!-- Linha 3 -->
+            <button onclick="adicionar('4')" class="text-2xl h-16 rounded-xl bg-pink-300 hover:bg-pink-400 text-berry-dark font-semibold btn-shadow">4</button>
+            <button onclick="adicionar('5')" class="text-2xl h-16 rounded-xl bg-pink-300 hover:bg-pink-400 text-berry-dark font-semibold btn-shadow">5</button>
+            <button onclick="adicionar('6')" class="text-2xl h-16 rounded-xl bg-pink-300 hover:bg-pink-400 text-berry-dark font-semibold btn-shadow">6</button>
+            <button onclick="adicionar('-')" class="text-2xl h-16 rounded-xl bg-strawberry-red hover:bg-red-600 text-white font-bold btn-shadow">-</button>
+            
+            <!-- Linha 4 -->
+            <button onclick="adicionar('1')" class="text-2xl h-16 rounded-xl bg-pink-300 hover:bg-pink-400 text-berry-dark font-semibold btn-shadow">1</button>
+            <button onclick="adicionar('2')" class="text-2xl h-16 rounded-xl bg-pink-300 hover:bg-pink-400 text-berry-dark font-semibold btn-shadow">2</button>
+            <button onclick="adicionar('3')" class="text-2xl h-16 rounded-xl bg-pink-300 hover:bg-pink-400 text-berry-dark font-semibold btn-shadow">3</button>
+            <button onclick="adicionar('+')" class="text-2xl h-16 rounded-xl bg-strawberry-red hover:bg-red-600 text-white font-bold btn-shadow">+</button>
+            
+            <!-- Linha 5 -->
+            <button onclick="adicionar('0')" class="col-span-2 text-2xl h-16 rounded-xl bg-pink-300 hover:bg-pink-400 text-berry-dark font-semibold btn-shadow">0</button>
+            <button onclick="adicionar('.')" class="text-2xl h-16 rounded-xl bg-pink-300 hover:bg-pink-400 text-berry-dark font-semibold btn-shadow">.</button>
+            <button onclick="calcular()" class="text-2xl h-16 rounded-xl bg-berry-dark hover:bg-pink-800 text-white font-bold btn-func-shadow">=</button>
+
+        </div>
+
+    </div>
+
+    <!-- Script JavaScript para a Lógica -->
+    <script>
+        // Obtém a referência do visor
+        const visor = document.getElementById('visor');
+
+        /**
+         * Adiciona o valor do botão clicado ao visor.
+         * Garante que não haja operadores repetidos (ex: ++, --).
+         * @param {string} valor O número ou operador.
+         */
+        function adicionar(valor) {
+            const displayValue = visor.value;
+
+            // Se o visor for '0' (estado inicial) e o valor for um número, substitui '0'
+            if (displayValue === '0' && !isNaN(parseInt(valor))) {
+                visor.value = valor;
+                return;
+            }
+
+            // Verifica se o último caractere é um operador
+            const lastCharIsOperator = ['+', '-', '*', '/'].includes(displayValue.slice(-1));
+            // Verifica se o novo valor é um operador
+            const newCharIsOperator = ['+', '-', '*', '/'].includes(valor);
+
+            // Previne operadores duplicados ou começar com operador (exceto o '0' inicial)
+            if (lastCharIsOperator && newCharIsOperator) {
+                // Se um operador for digitado em sequência, substitui o anterior
+                visor.value = displayValue.slice(0, -1) + valor;
+            } else {
+                visor.value += valor;
+            }
+        }
+
+        /**
+         * Limpa completamente o visor, voltando a '0'.
+         */
+        function limpar() {
+            visor.value = '0';
+        }
+
+        /**
+         * Deleta o último caractere do visor.
+         */
+        function deletar() {
+            if (visor.value.length > 1) {
+                visor.value = visor.value.slice(0, -1);
+            } else {
+                // Se só restar um caractere, limpa para '0'
+                visor.value = '0';
+            }
+        }
+
+        /**
+         * Avalia a expressão no visor e mostra o resultado.
+         */
+        function calcular() {
+            try {
+                // Tenta calcular o valor. eval() é usado aqui para simplificar.
+                // Para projetos de produção, seria melhor usar um parser de expressão mais seguro.
+                let resultado = eval(visor.value);
+                
+                // Arredonda para 4 casas decimais para evitar problemas de ponto flutuante, se não for inteiro.
+                if (resultado % 1 !== 0) {
+                    resultado = parseFloat(resultado.toFixed(4));
+                }
+                
+                visor.value = resultado;
+
+            } catch (error) {
+                // Em caso de erro (ex: 5++), mostra 'Erro!'
+                visor.value = 'Erro!';
+            }
+        }
+
+        // Adiciona suporte a teclado
+        document.addEventListener('keydown', (event) => {
+            const key = event.key;
+            
+            if (/\d/.test(key) || ['+', '-', '*', '/', '.'].includes(key)) {
+                adicionar(key);
+            } else if (key === 'Enter' || key === '=') {
+                event.preventDefault(); // Impede o comportamento padrão
+                calcular();
+            } else if (key === 'Backspace') {
+                deletar();
+            } else if (key === 'Escape') {
+                limpar();
+            }
+        });
+
+    </script>
+</body>
+</html>
